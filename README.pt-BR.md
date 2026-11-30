@@ -11,6 +11,7 @@ As ofertas de entrega ficam só alguns segundos na tela. Não dá tempo de calcu
 O app **só mostra informações**. Ele nunca aceita nem recusa ofertas por você: a decisão é sempre sua.
 
 ## Funcionalidades (planejadas)
+Veja o [roadmap completo](ROADMAP.md)
 
 - [ ] **Cálculos principais:** ganho por km, ganho por hora e lucro líquido depois do combustível
 - [ ] **Calculadora manual:** digite o valor, a distância e o tempo da oferta para receber um veredito

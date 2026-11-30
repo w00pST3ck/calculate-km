@@ -11,6 +11,7 @@ Delivery offers only stay on screen for a few seconds. That is not enough time t
 The app **only shows information**. It never accepts or declines offers for you: the decision is always yours.
 
 ## Features (planned)
+See the full [roadmap](ROADMAP.md)
 
 - [ ] **Core calculations:** earnings per km, earnings per hour and net profit after fuel
 - [ ] **Manual calculator:** type in the offer's value, distance and time to get a verdict
