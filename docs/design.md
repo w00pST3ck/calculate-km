@@ -57,3 +57,50 @@ Decision: all targets use NET values (offer value minus bike costs).
 net per km = offer per km - total cost per km
 example: R$12.00 offer, 8 km -> 12.00 / 8 = R$1.50/km gross
 1.50 - 0.245 = R$1.255/km net -> below target
+
+; MotoCosts -> Number
+; calculates the bike's total cost per km (fuel + upkeep), in R$
+; given: fuel R$6.39, 40 km per liter, upkeep R$0.085/km
+; expect: 0.24475
+(define (cost-per-km costs) 0)
+
+; Offer -> Number
+; calculates how much the offer pays per km (gross)
+; given: offer R$12.00, 8 km
+; expect: 1.50
+(define (gross-per-km offer) 0)
+
+; Offer MotoCosts -> Number
+; calculates what is left of the offer after bike costs
+; given: offer R$12.00, 8 km; cost R$0.24475/km
+; expect: 12.00 - 8 * 0.24475 = 10.042
+(define (net-value offer costs) 0)
+
+; Offer MotoCosts -> Number
+; calculates the net earnings per km
+; given: offer R$12.00, 8 km; cost R$0.24475/km
+; expect: 10.042 / 8 = 1.25525
+(define (net-per-km offer costs) 0)
+
+; Offer Targets -> Number
+; calculates the real time of the ride, correcting iFood's estimate
+; given: offer 25 min; time-factor 1.3
+; expect: 32.5
+(define (real-minutes offer targets) 0)
+
+; Offer MotoCosts Targets -> Number
+; calculates the net earnings per hour
+; given: offer R$12.00, 8 km, 25 min; cost R$0.24475/km; time-factor 1.3
+; expect: 10.042 / (32.5 / 60) = 18.54
+(define (net-per-hour offer costs targets) 0)
+
+; Offer MotoCosts Targets -> Verdict
+; decides if the offer is worth it, comparing net values to the targets
+; targets: R$1.50/km net, R$30.00/h net, time-factor 1.3
+; given: R$20.00, 8 km, 20 min -> R$2.26/km, R$41.64/h
+; expect: "worth it"
+; given: R$15.00, 6 km, 40 min -> R$2.26/km, R$15.61/h
+; expect: "borderline"
+; given: R$12.00, 8 km, 25 min -> R$1.26/km, R$18.54/h
+; expect: "not worth it"
+(define (verdict offer costs targets) 0)
