@@ -6,6 +6,17 @@ data class MotoCosts(
     val upkeepPerKm: Double,
 )
 
+data class Offer(
+    val value: Double,
+    val km: Double,
+    val minutes: Int,
+    val stops: Int,
+)
+
 // MotoCosts -> Double
 // Calculates the bike's total cost per km (fuel + upkeep), in R$
 fun costPerKm(costs: MotoCosts): Double = costs.fuelPrice / costs.kmPerLiter + costs.upkeepPerKm
+
+// Offer -> Double
+// Calculates how much the offer pays per km (gross), in R$
+fun grossPerKm(offer: Offer): Double = offer.value / offer.km
