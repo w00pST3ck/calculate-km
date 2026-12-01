@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Calculate KM"
 include(":app")
+include(":core")
