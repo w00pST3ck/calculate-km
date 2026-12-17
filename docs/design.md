@@ -15,7 +15,7 @@
 ; (make-targets min-per-km min-per-hour time-factor)
 ;   min-per-km:     minimum earning per km (e.g. R$1.50 per km)
 ;   min-per-hour:   minimum earning per hour
-;   time-factor:    iFood time correction (e.g. 1,3)
+;   time-factor:    iFood time correction (e.g. 1.3)
 
 ; Verdict: is it worth it or not
 ; - "worth it"      (above both targets)

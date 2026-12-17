@@ -13,6 +13,12 @@ data class Offer(
     val stops: Int,
 )
 
+data class Targets(
+    val minPerKm: Double,
+    val minPerHour: Double,
+    val timeFactor: Double,
+)
+
 // MotoCosts -> Double
 // Calculates the bike's total cost per km (fuel + upkeep), in R$
 fun costPerKm(costs: MotoCosts): Double = costs.fuelPrice / costs.kmPerLiter + costs.upkeepPerKm
@@ -28,3 +34,7 @@ fun netValue(offer: Offer, costs: MotoCosts): Double =  offer.value - offer.km *
 // Offer MotoCosts -> Number
 // Calculates the net earning per km, in R$
 fun netPerKm(offer: Offer, costs: MotoCosts): Double = netValue(offer, costs) / offer.km
+
+// Offer Targets -> Number
+// Calculates the real time of the ride, correcting iFood's estimate
+fun realMinutes(offer: Offer, targets: Targets): Double = offer.minutes * targets.timeFactor
