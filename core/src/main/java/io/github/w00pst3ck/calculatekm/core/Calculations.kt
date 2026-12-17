@@ -24,3 +24,7 @@ fun grossPerKm(offer: Offer): Double = offer.value / offer.km
 // Offer MotoCosts -> Double
 // Calculates what is left of the offer after bike costs, in R$
 fun netValue(offer: Offer, costs: MotoCosts): Double =  offer.value - offer.km * costPerKm(costs)
+
+// Offer MotoCosts -> Number
+// Calculates the net earning per km, in R$
+fun netPerKm(offer: Offer, costs: MotoCosts): Double = netValue(offer, costs) / offer.km
