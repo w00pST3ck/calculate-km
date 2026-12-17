@@ -5,6 +5,7 @@ import io.github.w00pst3ck.calculatekm.core.costPerKm
 import io.github.w00pst3ck.calculatekm.core.grossPerKm
 import io.github.w00pst3ck.calculatekm.core.netValue
 import io.github.w00pst3ck.calculatekm.core.netPerKm
+import io.github.w00pst3ck.calculatekm.core.netPerHour
 import io.github.w00pst3ck.calculatekm.core.realMinutes
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -44,5 +45,14 @@ class CalculationsTest{
         val targets = Targets(minPerKm = 1.5, minPerHour = 30.0, timeFactor = 1.3)
         val minutes = realMinutes(offer, targets)
         assertEquals(32.5, minutes, 0.0001)
+    }
+
+    @Test
+    fun netPerHour_withMyNumbers() {
+        val offer = Offer(value = 12.0, km = 8.0, minutes = 25, stops = 2)
+        val costs = MotoCosts(fuelPrice = 6.39, kmPerLiter = 40.0, upkeepPerKm = 0.085)
+        val targets = Targets(minPerKm = 1.5, minPerHour = 30.0, timeFactor = 1.3)
+        val net = netPerHour(offer, costs, targets)
+        assertEquals(18.54, net, 0.001)
     }
 }

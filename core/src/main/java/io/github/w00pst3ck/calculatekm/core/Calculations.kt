@@ -38,3 +38,8 @@ fun netPerKm(offer: Offer, costs: MotoCosts): Double = netValue(offer, costs) / 
 // Offer Targets -> Number
 // Calculates the real time of the ride, correcting iFood's estimate
 fun realMinutes(offer: Offer, targets: Targets): Double = offer.minutes * targets.timeFactor
+
+// Offer MotoCosts Targets -> Number
+// Calculates the net earnings per hour, in R$
+fun netPerHour(offer: Offer, costs: MotoCosts, targets: Targets): Double = netValue(offer, costs) / (realMinutes(offer, targets) / 60)
+
